@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Sales Component</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .flash-sales-header {
+            background: linear-gradient(135deg, #ff4444, #ff6b35);
+            color: white;
+            padding: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flash-sales-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="30" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="80" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        
+        .flash-sales-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-text {
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+        
+        .countdown-timer {
+            background: rgba(0,0,0,0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .see-all-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .see-all-btn:hover {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            height: 100%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .product-title {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 8px;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .price-container {
+            margin-bottom: 10px;
+        }
+        
+        .current-price {
+            color: #ff4444;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+        
+        .stock-info {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar-custom {
+            height: 6px;
+            background-color: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-orange { background: #ff8800; }
+        .progress-blue { background: #007bff; }
+        .progress-green { background: #28a745; }
+        .progress-red { background: #dc3545; }
+        
+        .flash-sales-container {
+            background-color: #f8f9fa;
+            padding-bottom: 30px;
+        }
+        
+        .star-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        
+        .star-icon {
+            font-size: 2rem;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-sales-container">
+        <!-- Flash Sales Header -->
+        <div class="flash-sales-header">
+            <div class="container-fluid px-4">
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <h2 class="flash-sales-title">Flash Sales</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="countdown-container d-flex align-items-center justify-content-center">
+                            <span class="countdown-text">Time Left:</span>
+                            <div class="countdown-timer" id="countdown">07h : 36m : 33s</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <a href="#" class="see-all-btn">See All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="container-fluid px-4 pt-4">
+            <div class="row g-3">
+                <!-- Product 1 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-8%</div>
+                        <img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300&h=200&fit=crop" alt="Blender" class="product-image">
+                        <div class="product-title">SILVER CREST 2L Industrial Blender & Dry Grinder 2 in 1 8500W</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 24,900</span>
+                            <span class="original-price">₦ 27,036</span>
+                        </div>
+                        <div class="stock-info">100 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-orange" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop" alt="Standing Fan" class="product-image">
+                        <div class="product-title">SOITEC STANDING FAN ...</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 19,012</span>
+                        </div>
+                        <div class="stock-info">78 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-orange" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-4%</div>
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=200&fit=crop" alt="Electric Kettle" class="product-image">
+                        <div class="product-title">Syinix 2.2L Electric Kettle ...</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 6,100</span>
+                            <span class="original-price">₦ 6,369</span>
+                        </div>
+                        <div class="stock-info">100 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-orange" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-13%</div>
+                        <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=300&h=200&fit=crop" alt="Washing Machine" class="product-image">
+                        <div class="product-title">Hisense 7.5kg Twin Tub ...</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 190,970</span>
+                            <span class="original-price">₦ 220,399</span>
+                        </div>
+                        <div class="stock-info">100 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-orange" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-12%</div>
+                        <div class="star-placeholder">
+                            <i class="fas fa-star star-icon"></i>
+                        </div>
+                        <div class="product-title">Dr Teal's Moist B&B Oil 8....</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 9,200</span>
+                            <span class="original-price">₦ 10,500</span>
+                        </div>
+                        <div class="stock-info">10 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-red" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="discount-badge">-12%</div>
+                        <div class="star-placeholder">
+                            <i class="fas fa-star star-icon"></i>
+                        </div>
+                        <div class="product-title">LITHIUM 1kWh Power St...</div>
+                        <div class="price-container">
+                            <span class="current-price">₦ 256,620</span>
+                            <span class="original-price">₦ 292,994</span>
+                        </div>
+                        <div class="stock-info">50 items left</div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill progress-orange" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Countdown Timer Function
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            let timeLeft = {
+                hours: 7,
+                minutes: 36,
+                seconds: 33
+            };
+
+            function tick() {
+                if (timeLeft.seconds > 0) {
+                    timeLeft.seconds--;
+                } else {
+                    timeLeft.seconds = 59;
+                    if (timeLeft.minutes > 0) {
+                        timeLeft.minutes--;
+                    } else {
+                        timeLeft.minutes = 59;
+                        if (timeLeft.hours > 0) {
+                            timeLeft.hours--;
+                        } else {
+                            // Timer finished
+                            return;
+                        }
+                    }
+                }
+
+                const display = `${String(timeLeft.hours).padStart(2, '0')}h : ${String(timeLeft.minutes).padStart(2, '0')}m : ${String(timeLeft.seconds).padStart(2, '0')}s`;
+                countdownElement.textContent = display;
+            }
+
+            // Update every second
+            setInterval(tick, 1000);
+        }
+
+        // Initialize countdown when page loads
+        document.addEventListener('DOMContentLoaded', updateCountdown);
+
+        // Add hover effects to product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.cursor = 'pointer';
+            });
+        });
+    </script>
+</body>
+</html>

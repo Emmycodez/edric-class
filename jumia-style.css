@@ -1,0 +1,136 @@
+.top-header {
+  background-color: #f3f3f4;
+  padding: 3px 150px 3px 150px;
+}
+
+.sell-link {
+  color: #f68b1e;
+}
+
+.sell-link:hover {
+  color: #f68b1e;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-btn {
+  background-color: #fe9900;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-weight: 400;
+}
+
+.nav-account {
+  text-decoration: none;
+  color: black;
+}
+
+.nav-account:hover {
+  color: #fe9900;
+}
+
+.nav-account svg {
+  width: 24px;
+  height: 24px;
+}
+
+.section-main {
+  background-image: url(./assets/aotm-BG_TAKEOVER.jpg);
+  height: 1200px;
+  background-size: cover;
+}
+
+.bi {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+.hero-card-1 span:hover {
+  color: #f68b1e;
+  cursor: pointer;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.hover-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* shadow on hover */
+  transform: scale(1.05); /* increase size slightly */
+  transition: all 0.3s ease; /* smooth animation */
+}
+
+.flash-sale-header {
+  background-color: #e61601;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+}
+
+.see-all a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.timer {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.first-col ul {
+  list-style: none;
+  padding: 0;
+}
+.side-menu li {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.side-menu li:hover {
+  background: #f0f0f0;
+}
+.side-menu li i {
+  margin-right: 10px;
+  color: #333;
+  font-size: 18px;
+  width: 25px;
+  text-align: center;
+}
+.side-menu li span {
+  font-size: 15px;
+  color: #333;
+}
+
+.progress {
+  height: 8px;
+  margin-top: 5px;
+  color: #f68b1e;
+}
+
+.progress-bar {
+  background-color: #f68b1e;
+}

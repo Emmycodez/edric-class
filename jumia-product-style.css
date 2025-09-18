@@ -1,0 +1,116 @@
+.top-header {
+  background-color: #f3f3f4;
+  padding: 3px 150px 3px 150px;
+}
+
+.sell-link {
+  color: #f68b1e;
+}
+
+.sell-link:hover {
+  color: #f68b1e;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-btn {
+  background-color: #fe9900;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-weight: 400;
+}
+
+.nav-account {
+  text-decoration: none;
+  color: black;
+}
+
+.nav-account:hover {
+  color: #fe9900;
+}
+
+.nav-account svg {
+  width: 24px;
+  height: 24px;
+}
+
+.main-content {
+  background-color: #f1f1f2;
+}
+
+.breadcrumb-container {
+  padding: 10px 100px 10px 100px;
+  color: black;
+  font-size: 12px;
+}
+
+.brand-text {
+  color: #264996;
+}
+
+.flash-sale-header {
+  background-color: #e61601;
+  color: white;
+  font-size: 7px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+}
+
+.see-all a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.timer {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: medium;
+  font-size: 15px;
+}
+
+.flash-body-text {
+  color: rgb(183, 181, 181);
+}
+
+.progress {
+  height: 8px;
+  margin-top: 5px;
+  color: #f68b1e;
+}
+.points-bar {
+  background-color: #f68b1e;
+}
+
+.add-to-cart-btn {
+ background-color: #fe9900;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-weight: 400;
+}
+
+.add-to-cart-btn:hover {
+ background-color: #dc8605;
+}
+
+.alert-box{
+  z-index: 9000;
+}

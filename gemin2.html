@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jumia Product Page Recreation</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ96a6u+dF55p7m8hWd6R1z4GzK6vW5N1L7J6b6fLwL6T4T2Q8d6C5j6b6T7w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Custom Styles -->
+    <style>
+      body {
+        background-color: #f0f0f0;
+        font-family: sans-serif;
+      }
+
+      .container-main {
+        padding-top: 20px;
+      }
+
+      .product-container {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .main-image-container {
+        padding: 20px;
+        text-align: center;
+        border-right: 1px solid #f0f0f0;
+      }
+
+      .main-image {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .thumbnail-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .thumbnail {
+        width: 60px;
+        height: 60px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+      }
+
+      .thumbnail:hover {
+        border-color: #f68b1e;
+      }
+
+      .product-details {
+        padding: 20px;
+      }
+
+      .product-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+
+      .brand-link {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      .official-store-badge {
+        background-color: #e0f7fa; /* Light blue for "Official Store" */
+        color: #00796b; /* Darker blue-green text */
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .flash-sale-banner {
+        background-color: #e61601; /* Red for Flash Sales */
+        color: #fff;
+        padding: 8px 15px;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .price-section {
+        color: #000;
+      }
+
+      .current-price {
+        font-size: 2rem;
+        font-weight: bold;
+      }
+
+      .old-price {
+        color: #999;
+        text-decoration: line-through;
+        margin-left: 10px;
+      }
+
+      .discount-percentage {
+        background-color: #f68b1e;
+        color: #fff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .items-left {
+        color: #e61601;
+        font-weight: 500;
+      }
+
+      .progress-bar {
+        background-color: #f68b1e;
+      }
+
+      .shipping-details {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+      }
+
+      .add-to-cart-btn {
+        background-color: #f68b1e;
+        color: #fff;
+        width: 100%;
+        font-weight: bold;
+        border: none;
+        padding: 12px 0;
+      }
+
+      .rating .fa-star {
+        color: #f68b1e;
+      }
+
+      .delivery-section {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .location-select {
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 8px;
+        width: 100%;
+        margin-top: 5px;
+        margin-bottom: 10px;
+      }
+
+      .delivery-option {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+
+      .delivery-price {
+        font-weight: bold;
+        color: #000;
+      }
+
+      .delivery-time {
+        font-size: 0.9rem;
+        color: #6c757d;
+      }
+
+      .return-policy, .warranty-info, .offers-section, .promotions-section {
+        border-top: 1px solid #f0f0f0;
+        margin-top: 15px;
+        padding-top: 15px;
+      }
+
+      .promotion-item {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .promotion-item i {
+        color: #f68b1e;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container container-main">
+      <div class="row">
+        <!-- Left Column: Product Info -->
+        <div class="col-lg-8 mb-4">
+          <div class="row product-container">
+            <!-- Left Half: Images -->
+            <div class="col-md-5 main-image-container">
+              <span class="official-store-badge">Official Store</span>
+              <img
+                src="https://i.imgur.com/G5vE82T.png"
+                alt="SILVER CREST Blender"
+                class="main-image"
+              />
+              <div class="thumbnail-container">
+                <img
+                  src="https://i.imgur.com/G5vE82T.png"
+                  alt="thumbnail 1"
+                  class="thumbnail"
+                />
+                <img
+                  src="https://i.imgur.com/4q3nB04.png"
+                  alt="thumbnail 2"
+                  class="thumbnail"
+                />
+                <img
+                  src="https://i.imgur.com/B948U8m.png"
+                  alt="thumbnail 3"
+                  class="thumbnail"
+                />
+              </div>
+              <div class="mt-4 text-start ps-3">
+                <h6 class="text-uppercase text-muted fw-bold">Share This Product</h6>
+                <div class="d-flex gap-3 mt-2">
+                  <a href="#"><i class="fab fa-facebook-f fa-lg text-muted"></i></a>
+                  <a href="#"><i class="fab fa-twitter fa-lg text-muted"></i></a>
+                  <a href="#"><i class="fab fa-whatsapp fa-lg text-muted"></i></a>
+                  <a href="#"><i class="fab fa-pinterest-p fa-lg text-muted"></i></a>
+                  <a href="#"><i class="far fa-envelope fa-lg text-muted"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Half: Product Details -->
+            <div class="col-md-7 product-details">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h1 class="product-title">
+                    SILVER CREST 2L Industrial 8500W Food Crusher Blender With 2 Jar
+                  </h1>
+                  <p class="mb-2">
+                    Brand:
+                    <a href="#" class="brand-link">SILVER CREST</a> |
+                    <a href="#" class="brand-link">Similar products from SILVER CREST</a>
+                  </p>
+                </div>
+                <button class="btn btn-outline-secondary rounded-circle ms-3 p-2">
+                  <i class="far fa-heart fa-lg"></i>
+                </button>
+              </div>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="rating me-2">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <small class="text-muted">(11292 verified ratings)</small>
+              </div>
+              
+              <hr />
+
+              <div class="flash-sale-banner mb-3">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-bolt me-2"></i> Flash Sales
+                </div>
+                <div>Time Left: 18h : 04m : 42s</div>
+              </div>
+
+              <div class="price-section mt-4">
+                <span class="current-price">₦ 24,990</span>
+                <span class="old-price">₦ 27,036</span>
+                <span class="discount-percentage">-8%</span>
+                <p class="items-left mt-2">50 items left</p>
+                <div class="progress mb-3" style="height: 5px;">
+                  <div class="progress-bar" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+
+              <div class="shipping-details mb-4">
+                <i class="fas fa-truck-moving me-2 text-muted"></i>
+                <span>shipping from ₦ 950 to LEKKI-AJAH (SANGOTEDO)</span>
+              </div>
+
+              <button class="btn add-to-cart-btn btn-lg mb-3">
+                <i class="fas fa-shopping-cart me-2"></i> Add to cart
+              </button>
+
+              <div class="offers-section text-center">
+                  <p class="mb-2">3 offers starting from <span class="fw-bold">₦ 24,990</span></p>
+                  <a href="#" class="brand-link fw-bold">See More Offers</a>
+              </div>
+
+              <div class="promotions-section">
+                  <h6 class="text-uppercase text-muted fw-bold">Promotions</h6>
+                  <div class="promotion-item">
+                      <i class="fas fa-phone-alt"></i>
+                      <span>Call 07006000000 To Place Your Order</span>
+                  </div>
+                  <div class="promotion-item">
+                      <i class="fas fa-truck"></i>
+                      <span>Enjoy cheaper shipping fees when you select a Pickup Station at checkout.</span>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Delivery & Returns -->
+        <div class="col-lg-4 mb-4">
+          <div class="delivery-section">
+            <h5 class="mb-3 text-uppercase text-muted fw-bold">Delivery & Returns</h5>
+            <div class="d-flex align-items-center mb-3">
+              <img
+                src="https://www.jumia.com.ng/assets_he/images/Jumia_Express_small.b6d3a8e7.svg"
+                alt="Jumia Express"
+                style="height: 25px; margin-right: 10px;"
+              />
+              <p class="mb-0 small text-muted">
+                The BEST products, delivered faster. Now PAY on DELIVERY. Cash or
+                Bank Transfer Anywhere. Zero Wahala!
+                <a href="#" class="brand-link">Details</a>
+              </p>
+            </div>
+
+            <hr />
+
+            <h6 class="mb-2 fw-bold">Choose your location</h6>
+            <select class="form-select location-select mb-2">
+              <option selected>Lagos</option>
+              <option>Abuja</option>
+              <option>Port Harcourt</option>
+            </select>
+            <select class="form-select location-select mb-3">
+              <option selected>LEKKI-AJAH (SANGOTEDO)</option>
+              <option>Ikeja</option>
+              <option>Victoria Island</option>
+            </select>
+
+            <div class="delivery-option">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-store me-2 text-muted"></i>
+                  <h6 class="mb-0 fw-bold">Pickup Station</h6>
+                </div>
+                <span class="delivery-price">₦ 950</span>
+              </div>
+              <p class="mb-0 delivery-time mt-2">
+                Ready for pickup between 01 September and 03 September if you place your order within the next 31mins
+                <a href="#" class="brand-link">Details</a>
+              </p>
+            </div>
+
+            <div class="delivery-option">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                  <i class="fas fa-truck me-2 text-muted"></i>
+                  <h6 class="mb-0 fw-bold">Door Delivery</h6>
+                </div>
+                <span class="delivery-price">₦ 1,710</span>
+              </div>
+              <p class="mb-0 delivery-time mt-2">
+                Ready for delivery between 01 September and 03 September if you place your order within the next 31mins
+                <a href="#" class="brand-link">Details</a>
+              </p>
+            </div>
+
+            <div class="return-policy">
+              <div class="d-flex align-items-center mb-1">
+                <i class="fas fa-sync-alt me-2 text-muted"></i>
+                <h6 class="mb-0 fw-bold">Return Policy</h6>
+              </div>
+              <p class="mb-0 delivery-time">
+                Free return within 7 days for all eligible items
+                <a href="#" class="brand-link">Details</a>
+              </p>
+            </div>
+
+            <div class="warranty-info">
+                <div class="d-flex align-items-center mb-1">
+                    <i class="fas fa-shield-alt me-2 text-muted"></i>
+                    <h6 class="mb-0 fw-bold">Warranty</h6>
+                </div>
+                <p class="mb-0 delivery-time">
+                    1 Year Manufacturer Warranty
+                    <a href="#" class="brand-link">Details</a>
+                </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-Hww16jQ9zG6R6C6n75B9/n2mY5C7R5z3o1/3+2N5tK5d4+S2k7yC5R5yP4L9tX2p6wE5tD5z6B5"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

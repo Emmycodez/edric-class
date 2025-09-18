@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intro to JS</title>
+  </head>
+  <body>
+    <!-- assignment -->
+    <p>
+      An ecommerce store wants to reward loyal customers. <br />
+      1. Customers with accounts older than 10 years and they buy N5000 and
+      above worth of products will be given a 10% discount, they will be told
+      the new price they are to pay in the ui.<br />
+      2. If the customers account is below 10 years and they buy N1000 worth of
+      products and above, apply a 10% discount as well and show their new price
+      to the ui
+    </p>
+    <button onClick="giveDiscount(10, 50000)">Show Discount</button>
+    <button onClick="runWhileLoop()">Run Loop</button>
+    <button onClick="runDoWhileLoop()">Run Do While Loop</button>
+
+    <script>
+      function giveDiscount(accountAge, cartValue) {
+        prompt("Please enter your account age: ");
+        let finalValue = calculateDiscount(cartValue, 10);
+
+        if (accountAge >= 10 && cartValue >= 5000) {
+          console.log("This is the price you are to pay: ", finalValue);
+          alert(`This is the price you are to pay:  ${finalValue}`);
+        } else if (accountAge < 10 && cartValue >= 10000) {
+          alert(`This is the price you are to pay: ${finalValue}`);
+        } else {
+          alert("You are not eligible for the discount");
+          console.log("No discount is given");
+        }
+      }
+
+      function calculateDiscount(cartValue, percentage) {
+        const discount = cartValue * (percentage / 100);
+        return cartValue - discount;
+      }
+
+      function runWhileLoop() {
+        let start = 0;
+        let end = 10;
+        while (start < end) {
+          console.log("Ten is the greatest number");
+          start++;
+          // document.write("Ten is the greatest numbers");
+        }
+      }
+
+      function runDoWhileLoop() {
+        let start = 0;
+        let end = 10;
+        do {
+          console.log(start);
+          document.write(start);
+          start++;
+        } while (start < end);
+      }
+
+      function runForLoop() {
+        let cars 
+      }
+      // Loops
+    </script>
+  </body>
+</html>
